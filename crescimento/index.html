@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crescimento da Helena e da Luísa</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --font-anthropic-sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-anthropic-serif:Georgia,'Times New Roman',serif;
+  --cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:28px;
+  --cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:32px;
+  --cds-pad-sm:6px;--cds-pad-md:10px;--cds-pad-lg:16px;--cds-radius:10px;
+  --color-fg:#1f1e1d;--color-fg-muted:#6b6a66;--color-bg:#ffffff;--color-panel:#f7f6f3;--color-border-line:#e6e4df;--color-warn:#b45309;
+  --cds-text-secondary:#6b6a66;--cds-chart-muted:#9c9a94;--cds-chart-reference:#a19f99;--cds-chart-axis:#cfccc5;--cds-chart-grid:#efede9;
+  --cds-surface-popover:#ffffff;--cds-border:#e0ded8;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.12);
+  --serie-0:#2563eb;--serie-1:#d97706;
+}
+@media (prefers-color-scheme:dark){:root{
+  --color-fg:#ecebe8;--color-fg-muted:#a6a49f;--color-bg:#191918;--color-panel:#222220;--color-border-line:#363532;--color-warn:#f59e0b;
+  --cds-text-secondary:#a6a49f;--cds-chart-muted:#7d7b76;--cds-chart-reference:#7d7b76;--cds-chart-axis:#45433f;--cds-chart-grid:#2a2927;
+  --cds-surface-popover:#262624;--cds-border:#3a3936;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);
+  --serie-0:#60a5fa;--serie-1:#fbbf24;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.4;-webkit-text-size-adjust:100%}
+.pagina{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+@media (min-width:720px){.pagina{padding:32px 28px 56px}}
+.dash-select{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 28px 6px 10px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.dash-skeleton{color:transparent}
+.cr-rodape{margin:var(--cds-gap-lg) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cr{max-width:1120px}
+.cr-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2;margin:0 0 var(--cds-gap-sm)}
+.cr-lede{margin:0 0 var(--cds-gap-lg);max-width:72ch;line-height:1.55}
+.cr-lede b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.cr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--cds-gap-md);margin:0 0 var(--cds-gap-xl)}
+.cr-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.cr-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.cr-meta{margin:var(--cds-gap-xs) 0 var(--cds-gap-md);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cr-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cds-gap-md) var(--cds-gap-lg);margin:0}
+.cr-metrics dt{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cr-metrics dd{margin:2px 0 0}
+.cr-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.cr-un{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cr-zl{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cr-alerta{color:var(--color-warn)}
+.cr-sec{margin:0 0 var(--cds-gap-xl)}
+.cr-sec>h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.cr-sub{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);max-width:80ch;line-height:1.5}
+.cr-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-lg);margin:0 0 var(--cds-gap-sm)}
+.cr-controls label{display:flex;align-items:center;gap:var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cr-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);margin:0 0 var(--cds-gap-xs);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cr-key{display:inline-flex;align-items:center;gap:6px}
+.cr-sw{display:inline-block;width:10px;height:10px;border-radius:50%;background-color:var(--cds-chart-muted)}
+.cr-sw-ref{width:16px;height:2px;border-radius:0;background-color:var(--cds-chart-reference)}
+.cr-sw-faixa{width:16px;height:10px;border-radius:2px;background-color:var(--cds-chart-muted);opacity:.4}
+.cr-chart{min-height:280px}
+.cr-chartbox{position:relative}
+.cr-chartbox svg{display:block;width:100%;height:auto}
+.cr-axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.cr-axis line,.cr-axis path{stroke:var(--cds-chart-axis)}
+.cr-grid line{stroke:var(--cds-chart-grid)}
+.cr-faixa{fill:var(--cds-chart-muted);fill-opacity:.16}
+.cr-ref{fill:none;stroke:var(--cds-chart-reference);stroke-width:1}
+.cr-ref-0{stroke-width:1.75}
+.cr-ref-3{stroke-dasharray:3 3}
+.cr-serie{fill:none;stroke-width:2;stroke-linejoin:round}
+.cr-ponto{stroke:var(--color-bg);stroke-width:1.5}
+.cr-foco{fill:none;stroke-width:2}
+.cr-tip{position:absolute;z-index:2;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);line-height:1.45;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cr-tip[hidden]{display:none}
+.cr-tip1{font-weight:var(--cds-font-weight-medium)}
+.cr-tip2{color:var(--cds-text-secondary)}
+.cr-vazio{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0;padding:var(--cds-pad-lg) 0}
+.cr-scroll{overflow-x:auto}
+.cr-table{border-collapse:collapse;min-width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cr-table th,.cr-table td{padding:6px 10px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.cr-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);vertical-align:bottom}
+.cr-table .cr-txt{text-align:left}
+.cr-note{margin:var(--cds-gap-sm) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);max-width:80ch;line-height:1.5}
+.cr-details{margin:0 0 var(--cds-gap-lg);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55}
+.cr-details summary{cursor:pointer;color:var(--color-fg)}
+.cr-details ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;max-width:85ch}
+.cr-details li{margin:0 0 6px}
+@media print{.cr-controls{display:none}}
+</style>
+</head>
+<body>
+<main class="pagina">
+<div class='cr' lang='pt-BR'>
+<h1 class='cr-title' id='titulo'>Crescimento da Helena e da Luísa</h1>
+<p class='cr-lede' id='resumo'>Na última medida, a Helena pesava <b data-draw='kpi' data-source='ultimas' data-field='peso_kg' data-where='crianca=Helena'>—</b> kg (<span data-draw='kpi' data-source='ultimas' data-field='data' data-where='crianca=Helena'>—</span>; peso <span data-draw='kpi' data-source='ultimas' data-field='classe_peso' data-where='crianca=Helena'>—</span>, escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_peso' data-where='crianca=Helena'>—</span>) e a Luísa, <b data-draw='kpi' data-source='ultimas' data-field='peso_kg' data-where='crianca=Luísa'>—</b> kg (<span data-draw='kpi' data-source='ultimas' data-field='data' data-where='crianca=Luísa'>—</span>; peso <span data-draw='kpi' data-source='ultimas' data-field='classe_peso' data-where='crianca=Luísa'>—</span>, escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_peso' data-where='crianca=Luísa'>—</span>).</p>
+<div class='cr-cards'><section class='cr-card' id='card-helena'><h2>Helena</h2><p class='cr-meta'>Nasceu em <span data-draw='kpi' data-source='criancas' data-field='nascimento' data-where='crianca=Helena'>—</span> · última medida em <span data-draw='kpi' data-source='ultimas' data-field='data' data-where='crianca=Helena'>—</span>, com <span data-draw='kpi' data-source='ultimas' data-field='idade_txt' data-where='crianca=Helena'>—</span></p><dl class='cr-metrics'><div><dt>Peso</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='peso_kg' data-where='crianca=Helena'>—</span> <span class='cr-un'>kg</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_peso' data-where='crianca=Helena'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_peso' data-where='crianca=Helena'>—</span></span></dd></div><div><dt>Estatura</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='estatura_cm' data-where='crianca=Helena'>—</span> <span class='cr-un'>cm</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_estatura' data-where='crianca=Helena'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_estatura' data-where='crianca=Helena'>—</span></span></dd></div><div><dt>Perímetro cefálico</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='pc_cm' data-where='crianca=Helena'>—</span> <span class='cr-un'>cm</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_pc' data-where='crianca=Helena'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_pc' data-where='crianca=Helena'>—</span></span></dd></div><div><dt>IMC</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='imc' data-where='crianca=Helena'>—</span> <span class='cr-un'>kg/m²</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_imc' data-where='crianca=Helena'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_imc' data-where='crianca=Helena'>—</span></span></dd></div></dl></section><section class='cr-card' id='card-luisa'><h2>Luísa</h2><p class='cr-meta'>Nasceu em <span data-draw='kpi' data-source='criancas' data-field='nascimento' data-where='crianca=Luísa'>—</span> · última medida em <span data-draw='kpi' data-source='ultimas' data-field='data' data-where='crianca=Luísa'>—</span>, com <span data-draw='kpi' data-source='ultimas' data-field='idade_txt' data-where='crianca=Luísa'>—</span></p><dl class='cr-metrics'><div><dt>Peso</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='peso_kg' data-where='crianca=Luísa'>—</span> <span class='cr-un'>kg</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_peso' data-where='crianca=Luísa'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_peso' data-where='crianca=Luísa'>—</span></span></dd></div><div><dt>Estatura</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='estatura_cm' data-where='crianca=Luísa'>—</span> <span class='cr-un'>cm</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_estatura' data-where='crianca=Luísa'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_estatura' data-where='crianca=Luísa'>—</span></span></dd></div><div><dt>Perímetro cefálico</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='pc_cm' data-where='crianca=Luísa'>—</span> <span class='cr-un'>cm</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_pc' data-where='crianca=Luísa'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_pc' data-where='crianca=Luísa'>—</span></span></dd></div><div><dt>IMC</dt><dd><span class='cr-big' data-draw='kpi' data-source='ultimas' data-field='imc' data-where='crianca=Luísa'>—</span> <span class='cr-un'>kg/m²</span><span class='cr-zl'>escore-z <span data-draw='kpi' data-source='ultimas' data-field='z_imc' data-where='crianca=Luísa'>—</span> · <span data-draw='kpi' data-source='ultimas' data-field='classe_imc' data-where='crianca=Luísa'>—</span></span></dd></div></dl></section></div>
+<section class='cr-sec' id='curvas'>
+<h2>Curvas da OMS para meninas</h2>
+<p class='cr-sub'>Os pontos são as medidas. As linhas cinza são as curvas-padrão da OMS, as mesmas da Caderneta da Criança, nos escores-z −3, −2, 0 (mediana), +2 e +3. A faixa sombreada vai de −2 a +2.</p>
+<div class='cr-controls'>
+<label>Medida <select class='dash-select' id='sel-medida' aria-label='Medida'><option value='peso' selected>Peso</option><option value='estatura'>Estatura</option><option value='pc'>Perímetro cefálico</option><option value='imc'>IMC</option></select></label>
+<label>Período <select class='dash-select' id='sel-periodo' aria-label='Período'><option value='tudo' selected>0 a 3 anos</option><option value='zoom'>Idade da Luísa (zoom)</option></select></label>
+</div>
+<div class='cr-legend' aria-hidden='true'><span class='cr-key'><i class='cr-sw' data-cor='0'></i>Helena</span><span class='cr-key'><i class='cr-sw' data-cor='1'></i>Luísa</span><span class='cr-key'><i class='cr-sw cr-sw-ref'></i>OMS</span><span class='cr-key'><i class='cr-sw cr-sw-faixa'></i>−2 a +2</span></div>
+<div class='cr-chart' id='grafico-curvas' data-draw='curva' data-source='medidas_z curvas_oms'></div>
+</section>
+<section class='cr-sec' id='escore-z'>
+<h2>Escore-z ao longo do tempo</h2>
+<p class='cr-sub'>Quanto cada medida se afasta da mediana da OMS para a idade: 0 é a mediana e a faixa sombreada é a considerada adequada (no IMC, eutrofia vai de −2 a +1). Segue a medida e o período escolhidos acima.</p>
+<div class='cr-legend' aria-hidden='true'><span class='cr-key'><i class='cr-sw' data-cor='0'></i>Helena</span><span class='cr-key'><i class='cr-sw' data-cor='1'></i>Luísa</span><span class='cr-key'><i class='cr-sw cr-sw-faixa'></i>faixa adequada</span></div>
+<div class='cr-chart' id='grafico-z' data-draw='zchart' data-source='medidas_z'></div>
+</section>
+<section class='cr-sec' id='mesma-idade'>
+<h2>Mesma idade: Luísa × Helena</h2>
+<p class='cr-sub'>Cada medida da Luísa ao lado da medida da Helena mais próxima em idade (até 7 dias ou 10% da idade de diferença).</p>
+<div class='cr-scroll'><table class='cr-table' data-source='mesma_idade' data-row-key='id'><thead><tr><th class='cr-txt' data-field='idade_txt'>Idade da Luísa</th><th class='cr-txt' data-field='idade_helena_txt'>Idade da Helena</th><th data-field='peso_luisa'>Peso Luísa (kg)</th><th data-field='peso_helena'>Peso Helena (kg)</th><th data-field='dif_peso'>Diferença (kg)</th><th data-field='est_luisa'>Estatura Luísa (cm)</th><th data-field='est_helena'>Estatura Helena (cm)</th><th data-field='pc_luisa'>PC Luísa (cm)</th><th data-field='pc_helena'>PC Helena (cm)</th></tr></thead><tbody data-draw='tab_mesma'></tbody></table></div>
+</section>
+<section class='cr-sec' id='registros'>
+<h2>Registros</h2>
+<div class='cr-scroll'><table class='cr-table' data-source='medidas_z' data-row-key='id'><thead><tr><th class='cr-txt' data-field='crianca'>Criança</th><th class='cr-txt' data-field='data'>Data</th><th class='cr-txt' data-field='idade_txt'>Idade</th><th data-field='peso_kg'>Peso (kg)</th><th data-field='z_peso'>z peso</th><th data-field='estatura_cm'>Estatura (cm)</th><th data-field='z_estatura'>z estatura</th><th data-field='pc_cm'>PC (cm)</th><th data-field='z_pc'>z PC</th><th data-field='imc'>IMC</th><th data-field='z_imc'>z IMC</th><th class='cr-txt' data-field='origem'>Origem</th></tr></thead><tbody data-draw='tab_reg'></tbody></table></div>
+<p class='cr-note'>≈ data aproximada: consulta informada pela idade (1, 2, 4, 6, 9, 12, 18 e 24 meses), datada no dia do mês em que a Helena nasceu. Escores fora da faixa adequada aparecem em destaque.</p>
+</section>
+<details class='cr-details' id='metodo'><summary>Como os números são calculados</summary><ul>
+<li>Referência: Padrões de Crescimento da OMS (2006) para meninas, os mesmos das curvas da Caderneta da Criança, com os parâmetros L, M e S de cada dia de vida até 5 anos.</li>
+<li>Escore-z = ((medida ÷ M)<sup>L</sup> − 1) ÷ (L × S), com L, M e S do dia de vida na data da medida. Além de ±3, vale o ajuste da OMS.</li>
+<li>Até 2 anos a estatura é comprimento (deitada); a partir dos 2 anos, altura (em pé). Por isso as curvas de estatura e IMC têm um degrau aos 24 meses. A medida da Helena aos 2 anos foi tratada como em pé.</li>
+<li>Classificação do Ministério da Saúde. Peso por idade: abaixo de −3 muito baixo; de −3 a −2 baixo; de −2 a +2 adequado; acima de +2 elevado. Estatura por idade: abaixo de −3 muito baixa; de −3 a −2 baixa; a partir de −2 adequada. IMC por idade: abaixo de −3 magreza acentuada; de −3 a −2 magreza; de −2 a +1 eutrofia; de +1 a +2 risco de sobrepeso; de +2 a +3 sobrepeso; acima de +3 obesidade. Perímetro cefálico: de −2 a +2 adequado.</li>
+<li>A data de nascimento da Luísa foi estimada pelos 28 dias anotados na caderneta em 18/09/26. Idade cronológica, sem correção para prematuridade.</li>
+</ul></details>
+</div>
+<p class="cr-rodape">Medidas até <span data-draw="ate">—</span> · referência: Padrões de Crescimento da OMS (2006) para meninas.</p>
+</main>
+<script src="d3.v7.min.js"></script>
+<script src="oms.js"></script>
+<script src="dados.js"></script>
+<script>
+// Substitui o ambiente do painel do Claude: entrega os dados embutidos, calcula e desenha.
+(() => {
+  const fontes = {
+    medidas: { status: 'ok', data: (window.DADOS && window.DADOS.medidas) || [] },
+    criancas: { status: 'ok', data: (window.DADOS && window.DADOS.criancas) || [] },
+    oms_lms: { status: 'ok', data: (window.OMS && window.OMS.rows) || [] },
+  };
+  const calculos = {};
+  const resultados = {};
+  const desenhos = {};
+  window.dash = {
+    colors: ['var(--serie-0)', 'var(--serie-1)'],
+    calc: (id, def) => { calculos[id] = def; },
+    data: (id) => {
+      if (fontes[id]) return fontes[id];
+      if (!calculos[id]) return { status: 'missing', data: [] };
+      if (!(id in resultados)) {
+        const entradas = calculos[id].inputs.map((i) => window.dash.data(i));
+        if (entradas.some((e) => e.status !== 'ok')) return { status: 'error', data: null };
+        resultados[id] = calculos[id].fn(...entradas.map((e) => e.data));
+      }
+      return { status: 'ok', data: resultados[id] };
+    },
+    draw: (nome, fn) => {
+      if (fn) { desenhos[nome] = fn; return; }
+      document.querySelectorAll(`[data-draw="${nome}"]`).forEach((el) => {
+        try { desenhos[nome](el); } catch (e) { console.error(nome, e); }
+      });
+    },
+    redesenhar: () => Object.keys(desenhos).forEach((n) => window.dash.draw(n)),
+  };
+})();
+</script>
+<script>
+dash.calc('medidas_z', {
+  title: 'Medidas com idade, IMC e escores-z',
+  description: 'Idade na data de cada medida, IMC e escores-z de peso, estatura, PC e IMC pelas tabelas diárias da OMS para meninas.',
+  inputs: ['medidas', 'criancas', 'oms_lms'],
+  fn: (medidas, criancas, oms_lms) => {
+    const nascimento = new Map(criancas.map((c) => [c.crianca, c.nascimento]));
+    const lms = new Map(oms_lms.map((r) => [Number(r.dias), r]));
+    const partes = (s) => String(s).split('-').map(Number);
+    const diaUTC = (s) => { const [a, m, d] = partes(s); return Date.UTC(a, m - 1, d) / 864e5; };
+    const arred = (v, casas) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10 ** casas) / 10 ** casas);
+    const num = (v) => (v == null || v === '' ? null : Number(v));
+    // Escore-z pelo método LMS da OMS: z = ((x/M)^L - 1) / (L*S); além de ±3, o ajuste da OMS.
+    const escoreZ = (chave, dias, x) => {
+      const t = lms.get(dias);
+      if (x == null || !t || t[`${chave}_M`] == null) return null;
+      const L = t[`${chave}_L`];
+      const M = t[`${chave}_M`];
+      const S = t[`${chave}_S`];
+      const naCurva = (z) => (Math.abs(L) < 1e-9 ? M * Math.exp(S * z) : M * (1 + L * S * z) ** (1 / L));
+      let z = Math.abs(L) < 1e-9 ? Math.log(x / M) / S : ((x / M) ** L - 1) / (L * S);
+      if (z > 3) z = 3 + (x - naCurva(3)) / (naCurva(3) - naCurva(2));
+      else if (z < -3) z = -3 + (x - naCurva(-3)) / (naCurva(-2) - naCurva(-3));
+      return z;
+    };
+    const idadeTexto = (nasc, data) => {
+      const [a1, m1, d1] = partes(nasc);
+      const [a2, m2, d2] = partes(data);
+      let meses = (a2 - a1) * 12 + (m2 - m1);
+      let dias = d2 - d1;
+      if (dias < 0) { meses -= 1; dias += new Date(Date.UTC(a2, m2 - 1, 0)).getUTCDate(); }
+      if (meses < 1) return `${Math.round(diaUTC(data) - diaUTC(nasc))} d`;
+      if (meses < 12) return dias ? `${meses} m ${dias} d` : `${meses} m`;
+      return meses % 12 ? `${Math.floor(meses / 12)} a ${meses % 12} m` : `${meses / 12} a`;
+    };
+    // Classificação do Ministério da Saúde (SISVAN) para crianças de 0 a 5 anos.
+    const classe = {
+      peso: (z) => (z < -3 ? 'muito baixo' : z < -2 ? 'baixo' : z <= 2 ? 'adequado' : 'elevado'),
+      estatura: (z) => (z < -3 ? 'muito baixa' : z < -2 ? 'baixa' : 'adequada'),
+      pc: (z) => (z < -2 ? 'abaixo do esperado' : z <= 2 ? 'adequado' : 'acima do esperado'),
+      imc: (z) => (z < -3 ? 'magreza acentuada' : z < -2 ? 'magreza' : z <= 1 ? 'eutrofia' : z <= 2 ? 'risco de sobrepeso' : z <= 3 ? 'sobrepeso' : 'obesidade'),
+    };
+    return medidas.map((m) => {
+      const nasc = nascimento.get(m.crianca);
+      const dias = nasc ? Math.round(diaUTC(m.data) - diaUTC(nasc)) : null;
+      const peso = num(m.peso_kg);
+      const estatura = num(m.estatura_cm);
+      const pc = num(m.pc_cm);
+      const imc = peso != null && estatura ? peso / (estatura / 100) ** 2 : null;
+      const z = {
+        peso: escoreZ('peso', dias, peso),
+        estatura: escoreZ('est', dias, estatura),
+        pc: escoreZ('pc', dias, pc),
+        imc: escoreZ('imc', dias, imc),
+      };
+      const linha = {
+        id: m.id, crianca: m.crianca, data: m.data, data_aprox: !!m.data_aprox, origem: m.origem,
+        idade_dias: dias, idade_meses: dias == null ? null : arred(dias / 30.4375, 2),
+        idade_txt: nasc ? idadeTexto(nasc, m.data) : null,
+        peso_kg: peso, estatura_cm: estatura, pc_cm: pc, imc: arred(imc, 1),
+      };
+      Object.keys(z).forEach((k) => {
+        linha[`z_${k}`] = arred(z[k], 2);
+        linha[`classe_${k}`] = z[k] == null ? null : classe[k](z[k]);
+      });
+      return linha;
+    }).sort((a, b) => (a.crianca === b.crianca ? a.idade_dias - b.idade_dias : a.crianca < b.crianca ? -1 : 1));
+  },
+});
+
+dash.calc('ultimas', {
+  title: 'Última medida de cada criança',
+  description: 'A medida mais recente de cada criança, com escores-z e classificação.',
+  inputs: ['medidas_z'],
+  fn: (medidas_z) => {
+    const ultima = new Map();
+    medidas_z.forEach((r) => {
+      const atual = ultima.get(r.crianca);
+      if (!atual || r.data > atual.data) ultima.set(r.crianca, r);
+    });
+    return [...ultima.values()];
+  },
+});
+
+dash.calc('mesma_idade', {
+  title: 'Luísa × Helena na mesma idade',
+  description: 'Cada medida da Luísa ao lado da medida da Helena mais próxima em idade (até 7 dias ou 10% da idade).',
+  inputs: ['medidas_z'],
+  fn: (medidas_z) => {
+    const luisa = medidas_z.filter((r) => r.crianca === 'Luísa');
+    const helena = medidas_z.filter((r) => r.crianca === 'Helena');
+    return luisa.map((l) => {
+      let h = null;
+      helena.forEach((c) => {
+        const dif = Math.abs(c.idade_dias - l.idade_dias);
+        if (dif <= Math.max(7, 0.1 * l.idade_dias) && (!h || dif < Math.abs(h.idade_dias - l.idade_dias))) h = c;
+      });
+      const menos = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 1000) / 1000);
+      return {
+        id: l.id, idade_dias: l.idade_dias, idade_txt: l.idade_txt, idade_helena_txt: h ? h.idade_txt : null,
+        peso_luisa: l.peso_kg, peso_helena: h ? h.peso_kg : null, dif_peso: menos(l.peso_kg, h && h.peso_kg),
+        z_peso_luisa: l.z_peso, z_peso_helena: h ? h.z_peso : null,
+        est_luisa: l.estatura_cm, est_helena: h ? h.estatura_cm : null,
+        pc_luisa: l.pc_cm, pc_helena: h ? h.pc_cm : null,
+      };
+    }).sort((a, b) => a.idade_dias - b.idade_dias);
+  },
+});
+
+dash.calc('curvas_oms', {
+  title: 'Curvas da OMS por escore-z',
+  description: 'Valores de peso, estatura, PC e IMC nos escores-z −3, −2, 0, +2 e +3, semana a semana, para meninas.',
+  inputs: ['oms_lms'],
+  fn: (oms_lms) => {
+    const medidas = [['peso', 'peso'], ['estatura', 'est'], ['pc', 'pc'], ['imc', 'imc']];
+    const escores = [['zm3', -3], ['zm2', -2], ['z0', 0], ['zp2', 2], ['zp3', 3]];
+    const linhas = [];
+    oms_lms.map((r) => ({ ...r, dias: Number(r.dias) })).sort((a, b) => a.dias - b.dias).forEach((r) => {
+      if (r.dias % 7 !== 0 && r.dias !== 730 && r.dias !== 731) return;
+      medidas.forEach(([medida, k]) => {
+        const L = r[`${k}_L`];
+        const M = r[`${k}_M`];
+        const S = r[`${k}_S`];
+        if (M == null) return;
+        const linha = { medida, dias: r.dias, mes: Math.round((r.dias / 30.4375) * 100) / 100 };
+        escores.forEach(([nome, z]) => {
+          const v = Math.abs(L) < 1e-9 ? M * Math.exp(S * z) : M * (1 + L * S * z) ** (1 / L);
+          linha[nome] = Math.round(v * 1000) / 1000;
+        });
+        linhas.push(linha);
+      });
+    });
+    return linhas;
+  },
+});
+</script>
+<script>
+const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''], minus: '−' });
+const fkg = loc.format(',.3~f');
+const fcm = loc.format(',.1~f');
+const fimc = loc.format(',.1f');
+const fzSinal = loc.format('+.2f');
+const fz = (v) => (Math.abs(v) < 0.005 ? '0,00' : fzSinal(v));
+const fdif = loc.format('+,.3~f');
+const fint = loc.format(',d');
+const fnum = loc.format(',~f');
+const fdata = (s) => { const [a, m, d] = String(s).split('-'); return `${d}/${m}/${a.slice(2)}`; };
+const MED = {
+  peso: { nome: 'Peso', campo: 'peso_kg', z: 'z_peso', classe: 'classe_peso', un: 'kg', faixa: [-2, 2], fmt: (v) => `${fkg(v)} kg` },
+  estatura: { nome: 'Estatura', campo: 'estatura_cm', z: 'z_estatura', classe: 'classe_estatura', un: 'cm', faixa: [-2, Infinity], fmt: (v) => `${fcm(v)} cm` },
+  pc: { nome: 'Perímetro cefálico', campo: 'pc_cm', z: 'z_pc', classe: 'classe_pc', un: 'cm', faixa: [-2, 2], fmt: (v) => `${fcm(v)} cm` },
+  imc: { nome: 'IMC', campo: 'imc', z: 'z_imc', classe: 'classe_imc', un: 'kg/m²', faixa: [-2, 1], fmt: (v) => `${fimc(v)} kg/m²` },
+};
+const CRIANCAS = [{ nome: 'Helena', cor: 0 }, { nome: 'Luísa', cor: 1 }];
+const fora = (k, z) => z != null && !!MED[k] && (z < MED[k].faixa[0] || z > MED[k].faixa[1]);
+const formatar = (campo, v) => {
+  if (v == null || v === '') return '—';
+  if (campo === 'data' || campo === 'nascimento') return fdata(v);
+  if (campo.startsWith('z_')) return fz(v);
+  if (campo.startsWith('dif_')) return fdif(v);
+  if (campo.startsWith('peso')) return fkg(v);
+  if (campo.startsWith('estatura') || campo.startsWith('est_') || campo.startsWith('pc')) return fcm(v);
+  if (campo === 'imc') return fimc(v);
+  return String(v);
+};
+const achar = (fonte, onde) => {
+  const d = dash.data(fonte);
+  if (d.status !== 'ok' || !Array.isArray(d.data)) return { status: d.status, linha: null };
+  const conds = String(onde || '').split('&').filter(Boolean).map((p) => p.split('=').map((s) => decodeURIComponent(s)));
+  return { status: 'ok', linha: d.data.find((r) => conds.every(([k, v]) => String(r[k]) === v)) || null };
+};
+
+dash.draw('kpi', (el) => {
+  const campo = el.getAttribute('data-field') || '';
+  const { status, linha } = achar(el.getAttribute('data-source'), el.getAttribute('data-where'));
+  el.classList.toggle('dash-skeleton', status === 'loading');
+  el.textContent = linha ? formatar(campo, linha[campo]) : '—';
+  const m = campo.match(/^(z|classe)_(peso|estatura|pc|imc)$/);
+  el.classList.toggle('cr-alerta', !!(linha && m && fora(m[2], linha[`z_${m[2]}`])));
+});
+
+const lerSel = (id, padrao) => {
+  let v = padrao;
+  document.querySelectorAll(`#${id}`).forEach((e) => { if (e.value) v = e.value; });
+  return v;
+};
+const periodo = (linhas) => {
+  const maxH = d3.max(linhas, (r) => r.idade_meses) || 0;
+  const maxL = d3.max(linhas.filter((r) => r.crianca === 'Luísa'), (r) => r.idade_meses) || 0;
+  return lerSel('sel-periodo', 'tudo') === 'zoom'
+    ? [0, Math.max(6, Math.ceil(maxL) + 2)]
+    : [0, Math.max(36, Math.ceil((maxH + 1) / 6) * 6)];
+};
+const espera = (el, status) => {
+  el.replaceChildren();
+  el.classList.toggle('dash-skeleton', status === 'loading');
+  if (status === 'loading') return;
+  const p = document.createElement('p');
+  p.className = 'cr-vazio';
+  p.textContent = status === 'error' || status === 'missing' ? 'Não foi possível carregar.' : '—';
+  el.appendChild(p);
+};
+
+function grafico(el, o) {
+  const W = Math.max(280, Math.round(el.clientWidth || 640));
+  const H = W < 520 ? 280 : 340;
+  const mT = 26;
+  const mB = 42;
+  el.replaceChildren();
+  el.classList.remove('dash-skeleton');
+  const caixa = document.createElement('div');
+  caixa.className = 'cr-chartbox';
+  el.appendChild(caixa);
+  const svg = d3.select(caixa).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria);
+  svg.append('rect').attr('width', W).attr('height', H).attr('fill', 'transparent');
+  const yfmt = o.yfmt || fnum;
+  const y = d3.scaleLinear().domain([o.y0, o.y1]).nice().range([H - mB, mT]);
+  const yTicks = y.ticks(H < 300 ? 5 : 7);
+  const medir = svg.append('g').attr('class', 'cr-axis');
+  const larg = (t) => medir.append('text').text(t).node().getComputedTextLength();
+  const mL = Math.ceil(d3.max(yTicks, (t) => larg(yfmt(t))) || 16) + 12;
+  const mR = Math.ceil(d3.max(o.refs, (r) => larg(r.rot)) || 8) + 14;
+  medir.remove();
+  const x = d3.scaleLinear().domain([o.x0, o.x1]).range([mL, W - mR]);
+  const clip = `cr-clip-${o.id}`;
+  svg.append('clipPath').attr('id', clip).append('rect')
+    .attr('x', mL).attr('y', mT).attr('width', W - mL - mR).attr('height', H - mT - mB);
+  svg.append('g').attr('class', 'cr-grid').selectAll('line').data(yTicks).join('line')
+    .attr('x1', mL).attr('x2', W - mR).attr('y1', (t) => y(t)).attr('y2', (t) => y(t));
+  const span = o.x1 - o.x0;
+  const passo = span <= 12 ? (W < 420 ? 2 : 1) : span <= 36 ? (W < 480 ? 6 : 3) : 6;
+  const xTicks = d3.range(Math.ceil(o.x0 / passo) * passo, o.x1 + 1e-9, passo);
+  svg.append('g').attr('class', 'cr-axis').attr('transform', `translate(0,${H - mB})`)
+    .call(d3.axisBottom(x).tickValues(xTicks).tickFormat(fint).tickSizeOuter(0));
+  svg.append('g').attr('class', 'cr-axis').attr('transform', `translate(${mL},0)`)
+    .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(yfmt).tickSize(0).tickPadding(8))
+    .call((g) => g.select('.domain').remove());
+  const rotulos = svg.append('g').attr('class', 'cr-axis');
+  rotulos.append('text').attr('x', 0).attr('y', 12).text(o.unidade);
+  rotulos.append('text').attr('x', W - mR).attr('y', H - 4).attr('text-anchor', 'end').text('idade em meses');
+  const plano = svg.append('g').attr('clip-path', `url(#${clip})`);
+  const trechos = (pts) => [pts.filter((p) => p.d <= 730), pts.filter((p) => p.d >= 731)].filter((s) => s.length > 1);
+  if (o.banda) {
+    const area = d3.area().x((p) => x(p.x)).y0((p) => y(p.lo)).y1((p) => y(p.hi));
+    trechos(o.banda).forEach((s) => plano.append('path').attr('class', 'cr-faixa').attr('d', area(s)));
+  }
+  const linha = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
+  o.refs.forEach((r) => trechos(r.pts).forEach((s) => plano.append('path').attr('class', `cr-ref ${r.cls}`).attr('d', linha(s))));
+  const fins = o.refs.map((r) => {
+    const dentro = r.pts.filter((p) => p.x <= o.x1 + 1e-9);
+    const ult = dentro[dentro.length - 1];
+    return ult ? { t: r.rot, y: y(ult.y) } : null;
+  }).filter((r) => r && r.y >= mT - 4 && r.y <= H - mB + 4).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < fins.length; i += 1) if (fins[i].y - fins[i - 1].y < 12) fins[i].y = fins[i - 1].y + 12;
+  svg.append('g').attr('class', 'cr-axis').selectAll('text').data(fins).join('text')
+    .attr('x', W - mR + 6).attr('y', (r) => r.y).attr('dy', '0.32em').text((r) => r.t);
+  const pontos = [];
+  o.series.forEach((s) => {
+    const cor = dash.colors[s.cor % dash.colors.length];
+    const ps = s.pts.slice().sort((a, b) => a.x - b.x);
+    if (ps.length > 1) svg.append('path').attr('class', 'cr-serie').style('stroke', cor).attr('d', linha(ps));
+    svg.append('g').selectAll('circle').data(ps).join('circle').attr('class', 'cr-ponto')
+      .attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', W < 520 ? 3.5 : 4).style('fill', cor);
+    ps.forEach((p) => pontos.push({ ...p, px: x(p.x), py: y(p.y), cor }));
+  });
+  const foco = svg.append('circle').attr('class', 'cr-foco').attr('r', 7).style('display', 'none');
+  const dica = document.createElement('div');
+  dica.className = 'cr-tip';
+  dica.hidden = true;
+  caixa.appendChild(dica);
+  const esconder = () => { dica.hidden = true; foco.style('display', 'none'); };
+  const mostrar = (ev) => {
+    const [mx, my] = d3.pointer(ev, svg.node());
+    let melhor = null;
+    let dist = Infinity;
+    pontos.forEach((p) => { const d = Math.hypot(p.px - mx, p.py - my); if (d < dist) { dist = d; melhor = p; } });
+    if (!melhor || dist > 40) { esconder(); return; }
+    foco.style('display', null).attr('cx', melhor.px).attr('cy', melhor.py).style('stroke', melhor.cor);
+    dica.replaceChildren(...o.dica(melhor).map((t, i) => {
+      const div = document.createElement('div');
+      div.className = i ? 'cr-tip2' : 'cr-tip1';
+      div.textContent = t;
+      return div;
+    }));
+    dica.hidden = false;
+    const k = caixa.clientWidth / W;
+    const bx = melhor.px * k;
+    const by = melhor.py * k;
+    let esq = bx + 14;
+    if (esq + dica.offsetWidth > caixa.clientWidth) esq = Math.max(0, bx - 14 - dica.offsetWidth);
+    let topo = by - dica.offsetHeight - 10;
+    if (topo < 0) topo = by + 14;
+    dica.style.left = `${esq}px`;
+    dica.style.top = `${topo}px`;
+  };
+  svg.on('pointermove', mostrar).on('pointerdown', mostrar).on('pointerleave', esconder);
+}
+
+const cabecalho = (r) => `${r.crianca} · ${fdata(r.data)}${r.data_aprox ? ' (data aprox.)' : ''} · ${r.idade_txt}`;
+
+dash.draw('curva', (el) => {
+  const mz = dash.data('medidas_z');
+  const cv = dash.data('curvas_oms');
+  if (mz.status !== 'ok' || cv.status !== 'ok') { espera(el, mz.status !== 'ok' ? mz.status : cv.status); return; }
+  const chave = MED[lerSel('sel-medida', 'peso')] ? lerSel('sel-medida', 'peso') : 'peso';
+  const med = MED[chave];
+  const [x0, x1] = periodo(mz.data);
+  const curvas = cv.data.filter((c) => c.medida === chave && c.mes <= x1 + 0.5);
+  const visiveis = curvas.filter((c) => c.mes <= x1);
+  const pts = mz.data.filter((r) => r[med.campo] != null && r.idade_meses <= x1).map((r) => ({ x: r.idade_meses, y: r[med.campo], r }));
+  const y0 = Math.min(d3.min(visiveis, (c) => c.zm3) ?? Infinity, d3.min(pts, (p) => p.y) ?? Infinity);
+  const y1 = Math.max(d3.max(visiveis, (c) => c.zp3) ?? -Infinity, d3.max(pts, (p) => p.y) ?? -Infinity);
+  const ref = (k, rot, cls) => ({ rot, cls, pts: curvas.map((c) => ({ x: c.mes, y: c[k], d: c.dias })) });
+  grafico(el, {
+    id: 'curva', x0, x1, y0, y1, unidade: med.un,
+    aria: `${med.nome} por idade da Helena e da Luísa sobre as curvas da OMS para meninas`,
+    banda: curvas.map((c) => ({ x: c.mes, lo: c.zm2, hi: c.zp2, d: c.dias })),
+    refs: [ref('zp3', '+3', 'cr-ref-3'), ref('zp2', '+2', ''), ref('z0', '0', 'cr-ref-0'), ref('zm2', '−2', ''), ref('zm3', '−3', 'cr-ref-3')],
+    series: CRIANCAS.map((c) => ({ ...c, pts: pts.filter((p) => p.r.crianca === c.nome) })),
+    dica: (p) => [cabecalho(p.r), `${med.nome}: ${med.fmt(p.y)} · escore-z ${fz(p.r[med.z])}`, `classificação: ${p.r[med.classe]}`],
+  });
+});
+
+dash.draw('zchart', (el) => {
+  const mz = dash.data('medidas_z');
+  if (mz.status !== 'ok') { espera(el, mz.status); return; }
+  const chave = MED[lerSel('sel-medida', 'peso')] ? lerSel('sel-medida', 'peso') : 'peso';
+  const med = MED[chave];
+  const [x0, x1] = periodo(mz.data);
+  const pts = mz.data.filter((r) => r[med.z] != null && r.idade_meses <= x1).map((r) => ({ x: r.idade_meses, y: r[med.z], r }));
+  const y0 = Math.min(-3, (d3.min(pts, (p) => p.y) ?? 0) - 0.3);
+  const y1 = Math.max(3, (d3.max(pts, (p) => p.y) ?? 0) + 0.3);
+  const reta = (v) => [{ x: x0, y: v, d: 0 }, { x: x1, y: v, d: 0 }];
+  const lo = Math.max(y0 - 1, med.faixa[0]);
+  const hi = Math.min(y1 + 1, med.faixa[1]);
+  grafico(el, {
+    id: 'zchart', x0, x1, y0, y1, unidade: 'escore-z',
+    yfmt: (v) => (v === 0 ? '0' : loc.format('+~f')(v)),
+    aria: `Escore-z de ${med.nome.toLowerCase()} por idade da Helena e da Luísa`,
+    banda: [{ x: x0, lo, hi, d: 0 }, { x: x1, lo, hi, d: 0 }],
+    refs: [{ rot: '+2', cls: '', pts: reta(2) }, { rot: '0', cls: 'cr-ref-0', pts: reta(0) }, { rot: '−2', cls: '', pts: reta(-2) }],
+    series: CRIANCAS.map((c) => ({ ...c, pts: pts.filter((p) => p.r.crianca === c.nome) })),
+    dica: (p) => [cabecalho(p.r), `escore-z de ${med.nome.toLowerCase()}: ${fz(p.y)}`, `${med.nome}: ${med.fmt(p.r[med.campo])} · ${p.r[med.classe]}`],
+  });
+});
+
+const celula = (tr, txt, cls) => {
+  const td = document.createElement('td');
+  td.textContent = txt;
+  if (cls) td.className = cls;
+  tr.appendChild(td);
+};
+
+dash.draw('tab_reg', (tb) => {
+  tb.replaceChildren();
+  const mz = dash.data('medidas_z');
+  if (mz.status !== 'ok') return;
+  mz.data.slice().sort((a, b) => (a.data === b.data ? 0 : a.data < b.data ? 1 : -1)).forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-key', encodeURIComponent(r.id));
+    celula(tr, r.crianca, 'cr-txt');
+    celula(tr, `${r.data_aprox ? '≈ ' : ''}${fdata(r.data)}`, 'cr-txt');
+    celula(tr, r.idade_txt || '—', 'cr-txt');
+    ['peso', 'estatura', 'pc', 'imc'].forEach((k) => {
+      celula(tr, formatar(MED[k].campo, r[MED[k].campo]));
+      celula(tr, formatar(`z_${k}`, r[`z_${k}`]), fora(k, r[`z_${k}`]) ? 'cr-alerta' : '');
+    });
+    celula(tr, r.origem || '—', 'cr-txt');
+    tb.appendChild(tr);
+  });
+});
+
+dash.draw('tab_mesma', (tb) => {
+  tb.replaceChildren();
+  const mi = dash.data('mesma_idade');
+  if (mi.status !== 'ok') return;
+  mi.data.forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-key', encodeURIComponent(r.id));
+    celula(tr, r.idade_txt || '—', 'cr-txt');
+    celula(tr, r.idade_helena_txt || '—', 'cr-txt');
+    ['peso_luisa', 'peso_helena', 'dif_peso', 'est_luisa', 'est_helena', 'pc_luisa', 'pc_helena'].forEach((c) => celula(tr, formatar(c, r[c])));
+    tb.appendChild(tr);
+  });
+});
+
+document.querySelectorAll('.cr-sw[data-cor]').forEach((e) => {
+  e.style.backgroundColor = dash.colors[Number(e.getAttribute('data-cor')) % dash.colors.length];
+});
+document.querySelectorAll('#sel-medida, #sel-periodo').forEach((s) => s.addEventListener('change', () => {
+  dash.draw('curva');
+  dash.draw('zchart');
+}));
+</script>
+<script>
+dash.draw('ate', (el) => {
+  const datas = dash.data('medidas').data.map((r) => r.data).sort();
+  const [a, m, d] = datas.length ? datas[datas.length - 1].split('-') : [];
+  el.textContent = datas.length ? `${d}/${m}/${a}` : '—';
+});
+dash.redesenhar();
+let larguraAnterior = window.innerWidth;
+let pendente = null;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === larguraAnterior) return;
+  larguraAnterior = window.innerWidth;
+  clearTimeout(pendente);
+  pendente = setTimeout(() => dash.redesenhar(), 150);
+});
+</script>
+</body>
+</html>
