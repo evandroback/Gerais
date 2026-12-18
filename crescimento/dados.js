@@ -27,5 +27,6 @@ window.DADOS = {
     {"id": "L-2026-09-18", "crianca": "Luísa", "data": "2026-09-18", "data_aprox": false, "origem": "Caderneta", "peso_kg": 3.315, "estatura_cm": 49.5, "pc_cm": 35},
     {"id": "L-2026-10-21", "crianca": "Luísa", "data": "2026-10-21", "data_aprox": false, "origem": "Caderneta", "peso_kg": 4.57, "estatura_cm": 53.5, "pc_cm": 38},
     {"id": "L-2026-11-19", "crianca": "Luísa", "data": "2026-11-19", "data_aprox": false, "origem": "Caderneta", "peso_kg": 5.345, "estatura_cm": 57, "pc_cm": 39},
+    {"id": "L-2026-12-18", "crianca": "Luísa", "data": "2026-12-18", "data_aprox": false, "origem": "Consulta", "peso_kg": 6.115, "estatura_cm": 60, "pc_cm": 40},
   ],
 };
