@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Casa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#f6bb2f" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#4b3708" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Casa">
+<link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* A página inteira fica cifrada em site.bin. Aqui só existe a tela da senha. */
+:root{color-scheme:light dark;--nota:light-dark(#f6bb2f,#4b3708);--nink:light-dark(#1d190e,#ffe9ad);--nmut:light-dark(#5a4406,#dcc37e);--papel:light-dark(#fff,#16130b);--tinta:light-dark(#1d190e,#f4ecd4);--erro:light-dark(#8f1d16,#ffb3a7)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:var(--nota);color:var(--nink);font:17px/1.45 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:clip;-webkit-text-size-adjust:100%}
+main{position:relative;z-index:1;width:min(100%,460px);margin:auto;padding:24px max(24px,env(safe-area-inset-left)) calc(24px + 12vh)}
+h1{font:800 clamp(44px,13vw,64px)/1 Gabarito,"Trebuchet MS",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+p{margin:0 0 22px}
+.campo{display:flex;align-items:center;background:var(--papel);color:var(--tinta);border-radius:14px}
+.campo input{flex:1;min-width:0;height:54px;padding:0 0 0 16px;border:0;background:none;color:inherit;font:inherit;outline:none}.campo input::placeholder{color:color-mix(in srgb,var(--tinta) 62%,var(--papel))}
+.campo:focus-within{outline:3px solid var(--nink);outline-offset:2px}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.ver{height:54px;padding:0 16px;font-size:15px}
+.lembra{display:flex;align-items:center;gap:10px;min-height:48px;margin:6px 0 10px;cursor:pointer}.lembra input{width:22px;height:22px;margin:0;accent-color:var(--nink)}
+.abre{width:100%;height:54px;border-radius:14px;background:var(--nink);color:var(--nota)}.abre:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--nink);outline-offset:3px;border-radius:8px}
+#erro{min-height:3em;margin:12px 0 0;font-weight:600;color:var(--erro)}
+svg{position:fixed;inset:auto 0 0;width:100%;height:34vh;fill:none;stroke:var(--nink);stroke-width:1;opacity:.5}
+</style>
+</head>
+<body>
+<main>
+<h1>Casa</h1>
+<p id="texto">Página particular. Digite a senha para abrir.</p>
+<form id="f" autocomplete="on">
+<input type="text" name="username" value="casa" autocomplete="username" hidden>
+<div class="campo"><input id="s" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="As seis palavras" aria-label="Senha" required><button type="button" class="ver" id="v" aria-pressed="false">Mostrar</button></div>
+<label class="lembra"><input type="checkbox" id="l" checked>Lembrar neste aparelho</label>
+<button class="abre" id="b">Abrir</button>
+</form>
+<p id="erro" role="alert"></p>
+</main>
+<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" id="traco"></svg>
+<script>
+'use strict';
+{
+  const q = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const arruma = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  let t = ''; for (let i = 0; i < 34; i++) { const a = i * 6.2, m = 86 + i * .9, z = 4 + i * 6; t += `<path vector-effect="non-scaling-stroke" d="M0 ${a}C90 ${a} 120 ${m} 200 ${m}S310 ${z} 400 ${z}"/>`; } q('#traco').innerHTML = t;
+
+  /* a chave deste aparelho fica no navegador e não pode ser copiada para fora dele */
+  const guarda = (modo, f) => new Promise((ok, no) => { const r = indexedDB.open('casa', 1); r.onupgradeneeded = () => r.result.createObjectStore('c'); r.onerror = () => no(r.error); r.onsuccess = () => { const d = r.result, x = d.transaction('c', modo), p = f(x.objectStore('c')); x.oncomplete = () => { d.close(); ok(p.result); }; x.onerror = x.onabort = () => { d.close(); no(x.error); }; }; });
+  const baixa = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw Error('rede'); return r; };
+
+  async function chaveDaSenha(senha) {
+    const c = await (await baixa('chave.json')).json(), S = crypto.subtle;
+    const base = await S.importKey('raw', new TextEncoder().encode(arruma(senha)), 'PBKDF2', false, ['deriveKey']);
+    const k = await S.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(c.sal), iterations: c.voltas }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let pk; try { pk = await S.decrypt({ name: 'AES-GCM', iv: b64(c.iv) }, k, b64(c.chave)); } catch { throw Error('senha'); }
+    return S.importKey('pkcs8', pk, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
+  }
+  async function abre(chave) {
+    const b = new Uint8Array(await (await baixa('site.bin')).arrayBuffer()), n = b[0] * 256 + b[1], S = crypto.subtle;
+    const k = await S.importKey('raw', await S.decrypt({ name: 'RSA-OAEP' }, chave, b.subarray(2, 2 + n)), 'AES-GCM', false, ['decrypt']);
+    const z = await S.decrypt({ name: 'AES-GCM', iv: b.subarray(2 + n, 14 + n) }, k, b.subarray(14 + n));
+    const html = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    const d = new DOMParser().parseFromString(html, 'text/html');
+    document.head.querySelectorAll('style').forEach(e => e.remove());
+    [...d.head.querySelectorAll('style')].forEach(e => document.head.append(document.adoptNode(e)));
+    document.body.replaceChildren(...[...d.body.childNodes].map(e => document.adoptNode(e)));
+    for (const s of document.body.querySelectorAll('script')) { const e = document.createElement('script'); for (const a of s.attributes) e.setAttribute(a.name, a.value); e.textContent = s.textContent; s.replaceWith(e); }
+  }
+  window.TRANCA = async () => { try { await guarda('readwrite', s => s.delete('k')); } catch { /* sem banco no navegador */ } location.replace(location.pathname); };
+
+  const ocupado = sim => { q('#b').disabled = sim; q('#b').textContent = sim ? 'Abrindo…' : 'Abrir'; };
+  q('#v').onclick = () => { const s = q('#s'), ver = s.type === 'password'; s.type = ver ? 'text' : 'password'; q('#v').textContent = ver ? 'Esconder' : 'Mostrar'; q('#v').setAttribute('aria-pressed', ver); s.focus(); };
+  q('#f').onsubmit = async e => {
+    e.preventDefault(); q('#erro').textContent = ''; ocupado(true); await new Promise(r => setTimeout(r, 30));
+    try {
+      const k = await chaveDaSenha(q('#s').value);
+      if (q('#l').checked) try { await guarda('readwrite', s => s.put(k, 'k')); } catch { /* aba anônima: abre sem lembrar */ }
+      await abre(k);
+    } catch (x) {
+      ocupado(false);
+      q('#erro').textContent = x.message === 'senha' ? 'Senha errada. São seis palavras, com espaço entre elas.' : x.message === 'rede' || x instanceof TypeError ? 'Não consegui baixar a página. Confira a internet e tente de novo.' : 'Não consegui abrir. Recarregue a página e tente de novo.';
+    }
+  };
+  if (!window.crypto || !crypto.subtle || !('DecompressionStream' in window)) q('#erro').textContent = 'Este navegador é antigo demais para abrir a página. Atualize e tente de novo.';
+  else (async () => {
+    let k = null; try { k = await guarda('readonly', s => s.get('k')); } catch { /* sem banco no navegador */ }
+    if (!k) return;
+    ocupado(true); q('#texto').textContent = 'Abrindo…';
+    try { await abre(k); } catch (x) { ocupado(false); q('#texto').textContent = 'Página particular. Digite a senha para abrir.'; if (x.message === 'rede') q('#erro').textContent = 'Não consegui baixar a página. Confira a internet e recarregue.'; }
+  })();
+}
+</script>
+</body>
+</html>
